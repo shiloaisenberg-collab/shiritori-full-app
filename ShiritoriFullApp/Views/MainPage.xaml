@@ -1,0 +1,180 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShiritoriFullApp.Views.MainPage"
+             Title="Welcome"
+             BackgroundColor="#F3F7F4">
+    <ScrollView>
+        <VerticalStackLayout Padding="28,20"
+                             Spacing="24">
+            <Button Text="☰  Menu"
+                    HorizontalOptions="Start"
+                    WidthRequest="130"
+                    BackgroundColor="White"
+                    TextColor="#245B49"
+                    BorderColor="#DCE8DF"
+                    BorderWidth="1"
+                    Clicked="OnMenuClicked" />
+
+            <VerticalStackLayout IsVisible="{Binding IsWelcomeVisible}"
+                                 Spacing="22"
+                                 VerticalOptions="Center">
+                <Border Padding="36,44"
+                        BackgroundColor="#174C3D"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 28">
+                    <VerticalStackLayout Spacing="18">
+                        <Label Text="WORD GAME • ONE LETTER AT A TIME"
+                               FontSize="12"
+                               CharacterSpacing="1.5"
+                               TextColor="#BDE4CF"
+                               HorizontalTextAlignment="Center" />
+                        <Label Text="SHIRITORI"
+                               FontSize="40"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalTextAlignment="Center" />
+                        <Label Text="Keep the chain alive. Start each word with the last letter of the previous word."
+                               FontSize="16"
+                               TextColor="#E6F2EA"
+                               HorizontalTextAlignment="Center" />
+                        <Button Text="▶   PLAY"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="#174C3D"
+                                BackgroundColor="#D7F078"
+                                CornerRadius="16"
+                                Command="{Binding PlayCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Label Text="Challenge Gemini and see how long you can keep the word chain going."
+                       FontSize="14"
+                       TextColor="#587067"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout IsVisible="{Binding IsGameVisible}"
+                                 Spacing="18">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="YOUR TURN"
+                           FontSize="12"
+                           CharacterSpacing="1.5"
+                           FontAttributes="Bold"
+                           TextColor="#438266"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="Keep the word chain going"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           TextColor="#19382E"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+                <Button Text="＋  New Game"
+                        HorizontalOptions="Center"
+                        BackgroundColor="White"
+                        TextColor="#245B49"
+                        BorderColor="#DCE8DF"
+                        BorderWidth="1"
+                        Command="{Binding NewGameCommand}"
+                        IsEnabled="{Binding IsNotBusy}" />
+
+                <Border Padding="20"
+                        BackgroundColor="#EAF5EC"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 20">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="GEMINI'S REPLY"
+                               FontSize="12"
+                               CharacterSpacing="1.2"
+                               FontAttributes="Bold"
+                               TextColor="#438266" />
+                        <Label Text="{Binding LatestReply}"
+                               FontSize="16"
+                               TextColor="#19382E" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="22"
+                        BackgroundColor="White"
+                        Stroke="#DFE9E1"
+                        StrokeShape="RoundRectangle 22">
+                    <VerticalStackLayout Spacing="16">
+                        <Grid ColumnDefinitions="*,*"
+                              ColumnSpacing="12">
+                            <Border Padding="12,10"
+                                    BackgroundColor="#EAF5EC"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 14">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="START WITH"
+                                           FontSize="10"
+                                           CharacterSpacing="1"
+                                           TextColor="#587067"
+                                           HorizontalTextAlignment="Center" />
+                                    <Label Text="{Binding RequiredLetter}"
+                                           FontSize="28"
+                                           FontAttributes="Bold"
+                                           TextColor="#245B49"
+                                           HorizontalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Column="1"
+                                    Padding="12,10"
+                                    BackgroundColor="#F2F1E8"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 14">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="DIFFICULTY"
+                                           FontSize="10"
+                                           CharacterSpacing="1"
+                                           TextColor="#746E51"
+                                           HorizontalTextAlignment="Center" />
+                                    <Label Text="{Binding CurrentDifficulty}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="#514B35"
+                                           HorizontalTextAlignment="Center"
+                                           VerticalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                        <Entry Text="{Binding Word, Mode=TwoWay}"
+                               Placeholder="Type a word"
+                               ReturnType="Go"
+                               ReturnCommand="{Binding SubmitCommand}"
+                               IsEnabled="{Binding IsNotBusy}"
+                               FontSize="18"
+                               BackgroundColor="#F7F9F7"
+                               ClearButtonVisibility="WhileEditing" />
+                        <Button Text="Submit word  →"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                BackgroundColor="#246B50"
+                                CornerRadius="14"
+                                Command="{Binding SubmitCommand}"
+                                IsEnabled="{Binding IsNotBusy}" />
+                        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                           IsVisible="{Binding IsBusy}"
+                                           Color="#246B50" />
+                        <Label Text="{Binding StatusMessage}"
+                               FontSize="13"
+                               TextColor="#587067"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="18"
+                        BackgroundColor="#FFF4D8"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 18"
+                        IsVisible="{Binding IsGameOver}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="{Binding GameResult}"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#514B35"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

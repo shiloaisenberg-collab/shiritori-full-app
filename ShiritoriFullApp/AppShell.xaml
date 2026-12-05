@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ShiritoriFullApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="ShiritoriFullApp"
+    FlyoutBehavior="Flyout">
+
+    <FlyoutItem Title="Welcome" Route="welcome">
+        <ShellContent x:Name="WelcomeShellContent" Title="Welcome" Route="main" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="History" Route="history">
+        <ShellContent x:Name="HistoryShellContent" Title="History" Route="historyPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Difficulty" Route="difficulty">
+        <ShellContent x:Name="DifficultyShellContent" Title="Difficulty" Route="difficultyPage" />
+    </FlyoutItem>
+
+</Shell>

@@ -1,0 +1,108 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShiritoriFullApp.Views.History"
+             Title="History"
+             BackgroundColor="#F3F7F4">
+    <Grid Padding="24,20"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="18">
+        <Button Text="☰  Menu"
+                HorizontalOptions="Start"
+                WidthRequest="130"
+                BackgroundColor="White"
+                TextColor="#245B49"
+                BorderColor="#DCE8DF"
+                BorderWidth="1"
+                Clicked="OnMenuClicked" />
+        <VerticalStackLayout Grid.Row="1" Spacing="4">
+            <Label Text="GAME JOURNAL"
+                   FontSize="12"
+                   CharacterSpacing="1.5"
+                   FontAttributes="Bold"
+                   TextColor="#438266" />
+            <Label Text="Word history"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="#19382E" />
+            <Label Text="Every word played by you and Gemini, in order."
+                   FontSize="14"
+                   TextColor="#587067" />
+        </VerticalStackLayout>
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Turns}"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Border Padding="28"
+                        BackgroundColor="White"
+                        Stroke="#DFE9E1"
+                        StrokeShape="RoundRectangle 20"
+                        VerticalOptions="Center">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="No words yet"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#19382E"
+                               HorizontalTextAlignment="Center" />
+                        <Label Text="Start a game and your word chain will appear here."
+                               TextColor="#587067"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,0,0,10"
+                            Padding="16"
+                            BackgroundColor="White"
+                            Stroke="#DFE9E1"
+                            StrokeShape="RoundRectangle 18">
+                        <Grid ColumnDefinitions="44,*,Auto"
+                              RowDefinitions="Auto,Auto"
+                              ColumnSpacing="12"
+                              RowSpacing="4">
+                            <Border Grid.RowSpan="2"
+                                    WidthRequest="38"
+                                    HeightRequest="38"
+                                    Padding="0"
+                                    BackgroundColor="#EAF5EC"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 12"
+                                    VerticalOptions="Center">
+                                <Label Text="{Binding Number}"
+                                       FontAttributes="Bold"
+                                       TextColor="#246B50"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalTextAlignment="Center" />
+                            </Border>
+                            <Label Grid.Column="1"
+                                   Text="{Binding Player}"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="#587067">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Player}"
+                                                 Value="Human">
+                                        <Setter Property="Text" Value="You" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Label Grid.Column="2"
+                                   Text="{Binding Word}"
+                                   FontSize="17"
+                                   FontAttributes="Bold"
+                                   TextColor="#19382E"
+                                   HorizontalTextAlignment="End" />
+                            <Label Grid.Row="1"
+                                   Grid.Column="1"
+                                   Grid.ColumnSpan="2"
+                                   Text="{Binding Explanation}"
+                                   FontSize="13"
+                                   TextColor="#718078" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

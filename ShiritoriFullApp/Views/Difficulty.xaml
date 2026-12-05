@@ -1,0 +1,94 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShiritoriFullApp.Views.Difficulty"
+             Title="Difficulty"
+             BackgroundColor="#F3F7F4">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20"
+                             Spacing="22">
+            <Button Text="☰  Menu"
+                    HorizontalOptions="Start"
+                    WidthRequest="130"
+                    BackgroundColor="White"
+                    TextColor="#245B49"
+                    BorderColor="#DCE8DF"
+                    BorderWidth="1"
+                    Clicked="OnMenuClicked" />
+            <VerticalStackLayout Spacing="4">
+                <Label Text="MAKE IT YOURS"
+                       FontSize="12"
+                       CharacterSpacing="1.5"
+                       FontAttributes="Bold"
+                       TextColor="#438266" />
+                <Label Text="Choose your challenge"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       TextColor="#19382E" />
+                <Label Text="Set how challenging Gemini's word choices should be."
+                       FontSize="14"
+                       TextColor="#587067" />
+            </VerticalStackLayout>
+
+            <Border Padding="22"
+                    BackgroundColor="White"
+                    Stroke="#DFE9E1"
+                    StrokeShape="RoundRectangle 22">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="DIFFICULTY LEVEL"
+                           FontSize="12"
+                           CharacterSpacing="1.2"
+                           FontAttributes="Bold"
+                           TextColor="#438266" />
+                    <Picker Title="Select difficulty"
+                            ItemsSource="{Binding Difficulties}"
+                            SelectedItem="{Binding SelectedDifficulty, Mode=TwoWay}"
+                            FontSize="18"
+                            BackgroundColor="#F7F9F7" />
+                    <BoxView HeightRequest="1"
+                             Color="#E8EEE9" />
+                    <Label Text="Easy"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#19382E" />
+                    <Label Text="Gemini chooses more familiar, straightforward words."
+                           FontSize="13"
+                           TextColor="#587067" />
+                    <Label Text="Normal"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#19382E" />
+                    <Label Text="A balanced challenge for everyday play."
+                           FontSize="13"
+                           TextColor="#587067" />
+                    <Label Text="Hard"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#19382E" />
+                    <Label Text="Gemini favors more challenging valid words."
+                           FontSize="13"
+                           TextColor="#587067" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="18"
+                    BackgroundColor="#FFF4D8"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="GOOD TO KNOW"
+                           FontSize="12"
+                           CharacterSpacing="1.2"
+                           FontAttributes="Bold"
+                           TextColor="#746E51" />
+                    <Label Text="During an active game, you can increase the difficulty but can't lower it."
+                           FontSize="14"
+                           TextColor="#514B35" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="{Binding StatusMessage}"
+                   FontSize="13"
+                   TextColor="#587067"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
