@@ -1,0 +1,1 @@
+# shiritori-full-app
